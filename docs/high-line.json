@@ -1,0 +1,5 @@
+{
+  "origin": {"lat": 40.741895, "lon": -74.007719, "surface": "street"},
+  "destination": {"lat": 40.7420625, "lon": -74.0077106, "surface": "elevated"},
+  "mode": "elevation-aware"
+}
