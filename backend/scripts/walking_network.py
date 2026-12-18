@@ -63,6 +63,8 @@ def build_network(nodes, ways, *, avoid_stairs=False):
         if not is_walking_way(tags, avoid_stairs=avoid_stairs):
             continue
         refs = way["nodes"]
+        way_length = sum(haversine_m(nodes[a]["point"], nodes[b]["point"])
+                         for a, b in zip(refs, refs[1:]) if a in nodes and b in nodes)
         for a, b in zip(refs, refs[1:]):
             if a == b or a not in nodes or b not in nodes:
                 continue
@@ -74,9 +76,9 @@ def build_network(nodes, ways, *, avoid_stairs=False):
             # Vehicle one-way rules do not automatically apply to pedestrians.
             direction = tags.get("oneway:foot")
             if direction != "-1" and tags.get("foot:forward") != "no":
-                graph.add_edge(a, b, length_m=length, way_id=way_id, tags=tags, start=a)
+                graph.add_edge(a, b, length_m=length, way_length_m=way_length, way_id=way_id, tags=tags, start=a)
             if direction not in {"yes", "1", "true"} and tags.get("foot:backward") != "no":
-                graph.add_edge(b, a, length_m=length, way_id=way_id, tags=tags, start=a)
+                graph.add_edge(b, a, length_m=length, way_length_m=way_length, way_id=way_id, tags=tags, start=a)
     return graph
 
 

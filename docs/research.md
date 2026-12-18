@@ -71,6 +71,14 @@ Across the four extracts, deduplicating by way ID and filtering highway=footway 
 
 For the prototype, prefer validated surface anchors. Otherwise label estimates explicitly, keep a consistent reference, interpolate by walking distance only along a coherent surface and show gaps where unsupported. Never use water level for the bridge or infer a numeric slope from “up”. Obtaining defensible height anchors remains a build task.
 
+## Prototype height assumptions
+
+The profile starts at 0 m relative to the origin. The West 14th Street staircase has 27 mapped steps. A demonstration assumption of 0.17 m per step gives 4.59 m of rise. This does not establish deck elevation above sea level. Split edges receive a proportional share of the full way's step count.
+
+The [Library of Congress HAER record, page 3](https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1200/ny1234/data/ny1234data.pdf#page=3) lists a 3.25% roadway grade. The demo applies that slope as a rough proxy on each side of the midpoint of promenade way 375157261. It ignores vertical curves and variations between the roadway, approaches and walkway. The height function uses a fixed geographic axis so different trips share a crest. Do not treat these estimates as surveyed pedestrian grades.
+
+Unmeasured ordinary segments default to assumed flat. Unsupported stairs, inclines, ramps and lift rides break the relative profile. In partial results, ascent and descent sum only modelled segments.
+
 ## Routing decision
 
 OpenRouteService supports walking directions, [steepness extras](https://giscience.github.io/openrouteservice/api-reference/endpoints/directions/extra-info/) and [elevation output and snapping radii](https://github.com/GIScience/openrouteservice/blob/main/ors-api/src/main/java/org/heigit/ors/api/requests/routing/RouteRequest.java). A radius bounds the search but does not express “I am on the upper walkway.” This is a documentation review. We have not reproduced an ORS failure.
