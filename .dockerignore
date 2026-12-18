@@ -1,0 +1,12 @@
+**
+!backend/requirements.txt
+!backend/scripts/*.py
+!data/raw/*.osm
+!frontend/package*.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.js
+!frontend/public/*.svg
+!frontend/src/**
+frontend/node_modules
+frontend/dist

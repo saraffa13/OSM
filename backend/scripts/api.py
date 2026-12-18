@@ -1,10 +1,13 @@
 """Lesson 7. Serve the local walking network over HTTP."""
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 
 import networkx as nx
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from navigation import navigation_cues
@@ -41,7 +44,26 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Jaunt pedestrian routing", lifespan=lifespan)
+app = FastAPI(title="Jaunt pedestrian routing", lifespan=lifespan, docs_url=None, redoc_url=None)
+DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+
+
+@app.get("/docs", include_in_schema=False)
+@app.get("/api/docs", include_in_schema=False)
+def docs():
+    assets = {}
+    if (DIST / "swagger").is_dir():
+        assets = dict(swagger_js_url="/swagger/swagger-ui-bundle.js",
+                      swagger_css_url="/swagger/swagger-ui.css",
+                      swagger_favicon_url="/swagger/favicon-32x32.png")
+    return get_swagger_ui_html(openapi_url=app.openapi_url, title=app.title, **assets)
+
+
+@app.get("/api/health")
+def health(request: Request):
+    if not all(request.app.state.networks.values()):
+        raise HTTPException(503, "Walking data unavailable")
+    return {"status": "ready"}
 
 
 @app.post("/api/route")
@@ -87,3 +109,8 @@ def route(body: RouteRequest, request: Request):
         "segments": result["segments"], "cues": navigation_cues(result["segments"]),
         "warnings": warnings, "attribution": "© OpenStreetMap contributors (ODbL)",
     }
+
+
+# Register the static file handler last so it cannot shadow the API.
+if (DIST / "index.html").is_file():
+    app.mount("/", StaticFiles(directory=DIST, html=True), name="frontend")

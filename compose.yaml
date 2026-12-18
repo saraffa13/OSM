@@ -1,0 +1,11 @@
+services:
+  jaunt:
+    build: .
+    ports:
+      - "127.0.0.1:5174:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
