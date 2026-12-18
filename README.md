@@ -1,6 +1,10 @@
-﻿# Jaunt · Elevation-aware pedestrian routing
+# Jaunt · Elevation-aware pedestrian routing
 
 Compare pedestrian routes on Manhattan’s High Line, the streets below it and the Brooklyn Bridge promenade.
+
+## Engineering evidence
+
+Read the [two-page engineering write-up](output/pdf/jaunt-engineering.pdf), [editable text](docs/engineering-writeup.md) and [validation and failure analysis](docs/validation.md). With Compose running, use Python 3.10+ to replay all seven paired scenarios with `python validation/check_routes.py`.
 
 ## Start
 

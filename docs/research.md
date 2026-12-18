@@ -87,7 +87,7 @@ Use a local NetworkX multigraph with OSM preprocessing and route postprocessing.
 
 Preprocessing gives control over restrictions and connectors before shortest-path search. Postprocessing can group cues but cannot repair a wrong starting surface without rerouting. Modifying ORS would increase build complexity for two small regions. A local graph requires us to implement and test access rules ourselves.
 
-**First tests** — preserve the five-way entrance, forbid a direct turn at the crossing, reverse the stair instruction, preserve the embankment and find the misspelled exit. These are proposed tests. Only the XML connectivity checks have run.
+**First tests** — preserve the five-way entrance, forbid a direct turn at the crossing, reverse the stair instruction, preserve the embankment and find the misspelled exit. See the [validation report](validation.md) for the completed checks and observed failures.
 
 ## Reproduce the data inspection
 
